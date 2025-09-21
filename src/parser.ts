@@ -296,7 +296,7 @@ export class Parser {
             fileData = yaml.loadAll(fileSplitClone.join("\n"), null, {schema}) as any[];
         } catch (e: any) {
             if (e instanceof yaml.YAMLException && e.reason === "duplicated mapping key") {
-                console.log(chalk`{black.bgYellowBright  WARN } duplicated mapping key detected! Values will be overwritten!`);
+                console.warn(chalk`{black.bgYellowBright  WARN } duplicated mapping key detected! Values will be overwritten!`);
                 fileData = yaml.loadAll(fileSplitClone.join("\n"), null, {schema, json: true}) as any[];
             } else {
                 throw e;
@@ -371,7 +371,7 @@ function validateInterpolationKey (ctx: any) {
 function validateInterpolationFunctions (ctx: any) {
     const {interpolationFunctions, configFilePath} = ctx;
     if (interpolationFunctions != "") {
-        console.log(chalk`{black.bgYellowBright  WARN } interpolation functions is currently not supported via gitlab-ci-local. Functions will just be a no-op.`);
+        console.warn(chalk`{black.bgYellowBright  WARN } interpolation functions is currently not supported via gitlab-ci-local. Functions will just be a no-op.`);
     }
     assert(interpolationFunctions.split("|").length <= MAX_FUNCTIONS, chalk`This GitLab CI configuration is invalid: \`{blueBright ${configFilePath}}\`: too many functions in interpolation block.`);
 }
@@ -396,7 +396,7 @@ function validateInput (ctx: any) {
 
     const regex = inputsSpecification.spec.inputs[interpolationKey]?.regex;
     if (regex) {
-        console.log(chalk`{black.bgYellowBright  WARN } spec:inputs:regex is currently not supported via gitlab-ci-local. This will just be a no-op.`);
+        console.warn(chalk`{black.bgYellowBright  WARN } spec:inputs:regex is currently not supported via gitlab-ci-local. This will just be a no-op.`);
     }
 }
 
